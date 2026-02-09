@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agentic RAG - Чат с документами</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🤖 Agentic RAG</h1>
+            <p class="subtitle">Умный ассистент для работы с документами</p>
+            <div class="user-info" id="userInfo" style="display: none;">
+                <div class="user-meta">
+                    <span id="username"></span>
+                    <button id="logoutBtn" class="btn-logout" title="Выйти из аккаунта">🚪 Выход</button>
+                </div>
+                <div class="kb-status" id="kbStatus">
+                    <h3>📚 База знаний</h3>
+                    <div id="documentList" class="document-list">
+                        <p class="empty-kb">Загруженных документов нет</p>
+                    </div>
+                </div>
+                <button id="uploadBtn" class="btn-secondary">📁 Загрузить документ</button>
+            </div>
+        </header>
+
+        <!-- Login Form -->
+        <div id="loginForm" class="login-form">
+            <h2>Вход в систему</h2>
+            <input type="text" id="usernameInput" placeholder="Введите ваше имя" maxlength="50">
+            <button id="loginBtn" class="btn-primary">Войти</button>
+        </div>
+
+        <!-- Chat Container -->
+        <div id="chatContainer" class="chat-container" style="display: none;">
+            <!-- Messages -->
+            <div id="messages" class="messages"></div>
+
+            <!-- Input Area -->
+            <div class="input-area">
+                <textarea id="messageInput" placeholder="Задайте вопрос по документам или попросите что-то написать..."
+                    rows="3"></textarea>
+                <button id="sendBtn" class="btn-primary">Отправить</button>
+            </div>
+        </div>
+
+        <!-- Upload Modal -->
+        <div id="uploadModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close">&times;</span>
+                <h2>Загрузка документа</h2>
+                <p>Поддерживаемые форматы: PDF, DOCX, TXT</p>
+                <input type="file" id="fileInput" accept=".pdf,.docx,.txt">
+                <button id="uploadFileBtn" class="btn-primary">Загрузить</button>
+                <div id="uploadStatus"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
